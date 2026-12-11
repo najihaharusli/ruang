@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RUANG</title>
+<meta name="theme-color" content="#f3effc">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+/* =================================================================
+   RUANG APP SHELL  (the only file you ever need to edit)
+
+   STEP 1: Paste your RUANG link between the quotes below.
+           It is the "Web app" link that ends with /exec
+           Example: 'https://script.google.com/macros/s/AKfy...xyz/exec'
+   ================================================================= */
+
+var RUANG_LINK = 'PASTE_YOUR_RUANG_LINK_HERE';
+
+/* STEP 2 (leave as it is for now):
+   'open'   = Tunas shows for a moment, then RUANG opens. Works today.
+   'inside' = RUANG shows inside the app with no web address bar.
+              Only works after RUANG gets one extra line (ask Claude first). */
+
+var HOW = 'open';
+
+/* ===================== Nothing to change below ===================== */
+</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #f3effc; color: #2b2440;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { background: #f3effc radial-gradient(#e2daf7 1px, transparent 1.3px) 0 0 / 18px 18px; }
+  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 14px; padding: 24px; text-align: center; box-sizing: border-box; }
+  .tunas { width: 120px; height: 140px; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  h1 { margin: 0; font-size: 30px; letter-spacing: 3px; color: #065f46; }
+  p { margin: 0; max-width: 340px; line-height: 1.5; }
+  .muted { color: #615a77; font-size: 14px; }
+  .btn { display: inline-block; border: 0; border-radius: 999px; padding: 12px 22px; font-size: 16px;
+    font-weight: 700; background: #047857; color: #fff; text-decoration: none; cursor: pointer; }
+  .btn.soft { background: #ede9fe; color: #6d28d9; }
+  .hide { display: none !important; }
+  .card { background: #fff; border: 1px solid #e6e0f5; border-radius: 16px; padding: 14px 16px;
+    max-width: 340px; text-align: left; font-size: 14px; line-height: 1.5; }
+  #frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f3effc; }
+</style>
+</head>
+<body>
+
+<!-- Tunas is opening RUANG -->
+<div id="opening" class="screen">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Tunas the Sprout" class="tunas"><style>.pk-line{fill:none;stroke:#065f46;stroke-width:2.6;stroke-linecap:round}.pk-arm{fill:none;stroke:#047857;stroke-width:5;stroke-linecap:round}</style><path d="M60 60 C60 50 61 44 63 38" fill="none" stroke="#047857" stroke-width="4.5" stroke-linecap="round"/><path d="M61 50 C48 30 28 32 22 40 C34 54 52 56 61 50 Z" fill="#34d399" stroke="#065f46" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 42 C40 44 50 47 58 50" fill="none" stroke="#065f46" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><path d="M63 40 C70 28 80 30 84 34 C80 42 70 46 63 40 Z" fill="#34d399" stroke="#065f46" stroke-width="2.6" stroke-linejoin="round"/><circle cx="86.0" cy="19.0" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="92.7" cy="23.8" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="90.1" cy="31.7" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="81.9" cy="31.7" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="79.3" cy="23.8" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="86" cy="26" r="4.4" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/><path d="M24 98 q-8 4 -9 11" class="pk-arm"/><path d="M96 98 q8 4 9 11" class="pk-arm"/><path d="M60 58 C86 58 98 76 98 96 C98 118 82 128 60 128 C38 128 22 118 22 96 C22 76 34 58 60 58 Z" fill="#10b981" stroke="#065f46" stroke-width="3"/><ellipse cx="46" cy="72" rx="9" ry="5" fill="#ffffff" opacity=".35" transform="rotate(-20 46 72)"/><ellipse cx="37" cy="100" rx="7" ry="4.5" fill="#fb7185" opacity=".6"/><ellipse cx="83" cy="100" rx="7" ry="4.5" fill="#fb7185" opacity=".6"/><ellipse cx="47" cy="88" rx="4.6" ry="5.4" fill="#1f2937"/><circle cx="48.6" cy="86" r="1.6" fill="#fff"/><ellipse cx="73" cy="88" rx="4.6" ry="5.4" fill="#1f2937"/><circle cx="74.6" cy="86" r="1.6" fill="#fff"/><path d="M52 101 q8 7 16 0" class="pk-line"/><ellipse cx="47" cy="129" rx="9" ry="4" fill="#047857"/><ellipse cx="73" cy="129" rx="9" ry="4" fill="#047857"/></svg>
+  <h1>RUANG</h1>
+  <p class="muted" id="openingText">Tunas is opening RUANG...</p>
+  <a id="slowLink" class="btn soft hide" href="#">Taking long? Open RUANG directly</a>
+</div>
+
+<!-- Shown in a normal browser tab: how to install -->
+<div id="install" class="screen hide">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Tunas the Sprout" class="tunas"><style>.pk-line{fill:none;stroke:#065f46;stroke-width:2.6;stroke-linecap:round}.pk-arm{fill:none;stroke:#047857;stroke-width:5;stroke-linecap:round}</style><path d="M60 60 C60 50 61 44 63 38" fill="none" stroke="#047857" stroke-width="4.5" stroke-linecap="round"/><path d="M61 50 C48 30 28 32 22 40 C34 54 52 56 61 50 Z" fill="#34d399" stroke="#065f46" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 42 C40 44 50 47 58 50" fill="none" stroke="#065f46" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><path d="M63 40 C70 28 80 30 84 34 C80 42 70 46 63 40 Z" fill="#34d399" stroke="#065f46" stroke-width="2.6" stroke-linejoin="round"/><circle cx="86.0" cy="19.0" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="92.7" cy="23.8" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="90.1" cy="31.7" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="81.9" cy="31.7" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="79.3" cy="23.8" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="86" cy="26" r="4.4" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/><path d="M24 98 q-8 4 -9 11" class="pk-arm"/><path d="M96 98 q8 4 9 11" class="pk-arm"/><path d="M60 58 C86 58 98 76 98 96 C98 118 82 128 60 128 C38 128 22 118 22 96 C22 76 34 58 60 58 Z" fill="#10b981" stroke="#065f46" stroke-width="3"/><ellipse cx="46" cy="72" rx="9" ry="5" fill="#ffffff" opacity=".35" transform="rotate(-20 46 72)"/><ellipse cx="37" cy="100" rx="7" ry="4.5" fill="#fb7185" opacity=".6"/><ellipse cx="83" cy="100" rx="7" ry="4.5" fill="#fb7185" opacity=".6"/><ellipse cx="47" cy="88" rx="4.6" ry="5.4" fill="#1f2937"/><circle cx="48.6" cy="86" r="1.6" fill="#fff"/><ellipse cx="73" cy="88" rx="4.6" ry="5.4" fill="#1f2937"/><circle cx="74.6" cy="86" r="1.6" fill="#fff"/><path d="M52 101 q8 7 16 0" class="pk-line"/><ellipse cx="47" cy="129" rx="9" ry="4" fill="#047857"/><ellipse cx="73" cy="129" rx="9" ry="4" fill="#047857"/></svg>
+  <h1>RUANG</h1>
+  <p>Put RUANG on your home screen, like a real app.</p>
+  <button id="installBtn" class="btn hide" type="button">Install RUANG</button>
+  <div class="card" id="installHelp">
+    No button? Tap Chrome's <b>&#8942;</b> menu (top right), then
+    <b>Add to Home screen</b> or <b>Install app</b>, then <b>Install</b>.
+  </div>
+  <a id="tabLink" class="btn soft" href="#">Just open RUANG in this tab</a>
+</div>
+
+<!-- Problems -->
+<div id="problem" class="screen hide">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Tunas the Sprout" class="tunas"><style>.pk-line{fill:none;stroke:#065f46;stroke-width:2.6;stroke-linecap:round}.pk-arm{fill:none;stroke:#047857;stroke-width:5;stroke-linecap:round}</style><path d="M60 60 C60 50 61 44 63 38" fill="none" stroke="#047857" stroke-width="4.5" stroke-linecap="round"/><path d="M61 50 C48 30 28 32 22 40 C34 54 52 56 61 50 Z" fill="#34d399" stroke="#065f46" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 42 C40 44 50 47 58 50" fill="none" stroke="#065f46" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><path d="M63 40 C70 28 80 30 84 34 C80 42 70 46 63 40 Z" fill="#34d399" stroke="#065f46" stroke-width="2.6" stroke-linejoin="round"/><circle cx="86.0" cy="19.0" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="92.7" cy="23.8" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="90.1" cy="31.7" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="81.9" cy="31.7" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="79.3" cy="23.8" r="6.2" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><circle cx="86" cy="26" r="4.4" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/><path d="M24 98 q-8 4 -9 11" class="pk-arm"/><path d="M96 98 q8 4 9 11" class="pk-arm"/><path d="M60 58 C86 58 98 76 98 96 C98 118 82 128 60 128 C38 128 22 118 22 96 C22 76 34 58 60 58 Z" fill="#10b981" stroke="#065f46" stroke-width="3"/><ellipse cx="46" cy="72" rx="9" ry="5" fill="#ffffff" opacity=".35" transform="rotate(-20 46 72)"/><ellipse cx="37" cy="100" rx="7" ry="4.5" fill="#fb7185" opacity=".6"/><ellipse cx="83" cy="100" rx="7" ry="4.5" fill="#fb7185" opacity=".6"/><ellipse cx="47" cy="88" rx="4.6" ry="5.4" fill="#1f2937"/><circle cx="48.6" cy="86" r="1.6" fill="#fff"/><ellipse cx="73" cy="88" rx="4.6" ry="5.4" fill="#1f2937"/><circle cx="74.6" cy="86" r="1.6" fill="#fff"/><path d="M52 101 q8 7 16 0" class="pk-line"/><ellipse cx="47" cy="129" rx="9" ry="4" fill="#047857"/><ellipse cx="73" cy="129" rx="9" ry="4" fill="#047857"/></svg>
+  <h1>RUANG</h1>
+  <p id="problemText"></p>
+  <button class="btn" type="button" onclick="location.reload()">Try again</button>
+</div>
+
+<script>
+(function () {
+  function show(id) {
+    ['opening', 'install', 'problem'].forEach(function (s) {
+      document.getElementById(s).classList.toggle('hide', s !== id);
+    });
+  }
+  function problem(text) { document.getElementById('problemText').innerHTML = text; show('problem'); }
+
+  // Keep the small shell files on the phone so the app opens fast.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+
+  var link = String(RUANG_LINK || '').trim();
+  if (!/^https:\/\/script\.google\.com\/.+\/exec(\?.*)?$/.test(link)) {
+    problem('Your RUANG link is missing or not right yet.<br><br>Open <b>index.html</b> on GitHub and paste ' +
+      'your link (the one ending with <b>/exec</b>) at STEP 1.');
+    return;
+  }
+  document.getElementById('slowLink').href = link;
+  document.getElementById('tabLink').href = link;
+
+  // Installed app (opened from the home screen icon)?  ?go in the address also counts, for testing.
+  var installed = window.matchMedia('(display-mode: standalone)').matches ||
+                  window.matchMedia('(display-mode: fullscreen)').matches ||
+                  window.matchMedia('(display-mode: minimal-ui)').matches ||
+                  navigator.standalone === true || /[?&]go\b/.test(location.search);
+
+  if (!installed) {
+    show('install');
+    var later = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault(); later = e;
+      document.getElementById('installBtn').classList.remove('hide');
+    });
+    document.getElementById('installBtn').addEventListener('click', function () {
+      if (!later) return;
+      later.prompt();
+      later.userChoice.finally(function () { later = null; document.getElementById('installBtn').classList.add('hide'); });
+    });
+    window.addEventListener('appinstalled', function () {
+      document.getElementById('installHelp').innerHTML = 'Done! Find the <b>RUANG</b> icon with Tunas on your home screen and open it from there.';
+    });
+    return;
+  }
+
+  if (navigator.onLine === false) {
+    problem('No internet right now. RUANG needs internet to open.');
+    return;
+  }
+
+  // After 8 seconds, offer a way out in case it is slow.
+  var slow = setTimeout(function () {
+    document.getElementById('slowLink').classList.remove('hide');
+  }, 8000);
+
+  if (HOW === 'inside') {
+    var f = document.createElement('iframe');
+    f.id = 'frame';
+    f.title = 'RUANG';
+    f.setAttribute('allow', 'clipboard-read; clipboard-write; camera; microphone; geolocation; fullscreen');
+    f.style.visibility = 'hidden';
+    f.onload = function () { clearTimeout(slow); f.style.visibility = 'visible'; document.getElementById('opening').classList.add('hide'); };
+    f.src = link;
+    document.body.appendChild(f);
+  } else {
+    // 'open': replace this page with RUANG (so Back does not bounce you here again).
+    location.replace(link);
+  }
+})();
+</script>
+</body>
+</html>
